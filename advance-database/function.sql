@@ -10,4 +10,20 @@ $$ LANGUAGE plpgsql;
 
 SELECT * FROM getproducts()
 
-SELECT * FROM products;
+
+
+CREATE OR REPLACE FUNCTION total_products()
+RETURNS INTEGER
+
+AS $$ 
+DECLARE 
+   total INTEGER;
+BEGIN
+   --Business Login 
+   SELECT COUNT(*) INTO total FROM products;
+   RETURN total;
+
+END; 
+$$ LANGUAGE PLPGSQL;
+
+SELECT * FROM total_products();
