@@ -14,7 +14,6 @@ SELECT * FROM getproducts()
 
 CREATE OR REPLACE FUNCTION total_products()
 RETURNS INTEGER
-
 AS $$ 
 DECLARE 
    total INTEGER;
@@ -22,8 +21,44 @@ BEGIN
    --Business Login 
    SELECT COUNT(*) INTO total FROM products;
    RETURN total;
-
 END; 
 $$ LANGUAGE PLPGSQL;
 
-SELECT * FROM total_products();
+SELECT * FROM products;
+
+
+
+CREATE OR REPLACE FUNCTION add_product(
+   p_name VARCHAR,
+   p_slug VARCHAR,
+   p_price NUMERIC,
+   p_stock INTEGER,
+   p_description TEXT
+)
+RETURNS VARCHAR
+AS $$ 
+DECLARE
+   result VARCHAR;
+BEGIN
+
+   INSERT INTO products(name, slug, price, stock, description)
+   VALUES(p_name, p_slug, p_price, p_stock, p_description);
+
+   result := 'Success';
+   RETURN result;
+
+   EXCEPTION
+      WHEN OTHERS THEN
+      result := 'ERROR' || SQLERRM;
+      RETURN result;
+END;
+$$ LANGUAGE PLPGSQL;
+
+
+SELECT add_product('topu', 'details', '34000', 34, 'descriptonahjfa' )
+
+
+SELECT * FROM products
+
+
+
