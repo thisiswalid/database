@@ -60,6 +60,7 @@ SELECT add_product('topu', 'details', '34000', 34, 'descriptonahjfa' )
 SELECT * FROM products
 
 
+# update function
 
 CREATE OR REPLACE FUNCTION update_product(p_id INT, p_stock INT)
 RETURNS VARCHAR
@@ -77,5 +78,23 @@ END;
 $$ LANGUAGE PLPGSQL;
 
 SELECT update_product(1, 20000)
+
+
+# delete functin
+CREATE OR REPLACE FUNCTION delete_products(p_id INT)
+RETURNS VARCHAR
+
+AS $$ BEGIN
+   DELETE FROM products WHERE id = p_id;
+   RETURN 'Deleted';
+
+   EXCEPTION
+      WHEN OTHERS THEN
+         RETURN SQLERRM;
+
+END;
+$$ LANGUAGE PLPGSQL;
+
+SELECT delete_products('DD')
 
 SELECT * FROM products ORDER BY id ASC
