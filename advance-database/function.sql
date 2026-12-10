@@ -46,7 +46,6 @@ BEGIN
 
    result := 'Success';
    RETURN result;
-
    EXCEPTION
       WHEN OTHERS THEN
       result := 'ERROR' || SQLERRM;
@@ -62,3 +61,21 @@ SELECT * FROM products
 
 
 
+CREATE OR REPLACE FUNCTION update_product(p_id INT, p_stock INT)
+RETURNS VARCHAR
+
+AS $$ 
+BEGIN
+   UPDATE products SET stock = p_stock WHERE id = p_id;
+   RETURN 'Success';
+
+   EXCEPTION 
+   WHEN OTHERS THEN
+   RETURN SQLERRM;
+
+END;
+$$ LANGUAGE PLPGSQL;
+
+SELECT update_product(1, 20000)
+
+SELECT * FROM products ORDER BY id ASC
