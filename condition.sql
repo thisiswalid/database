@@ -15,3 +15,5 @@ SELECT name, positon,
       ELSE  'employee'
    END as department
 FROM employees
+
+SELECT * FROM products
