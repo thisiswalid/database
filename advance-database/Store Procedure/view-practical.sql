@@ -40,21 +40,22 @@ INNER JOIN products AS p ON p.id = o.product_id
 
 
 --- View Create
-CREATE VIEW order_summary AS 
+CREATE VIEW order_details AS 
 SELECT 
 o.id AS order_id,
 c.name AS customer_name,
+c.city AS city,
 p.name AS product_name,
-o.quantity AS product_qty,
-p.price As price,
+o.quantity AS quantity,
+p.price AS product_price,
 
-o.quantity * p.price AS total
+o.quantity * p.price AS total_amount
 
 FROM orders AS o
 INNER JOIN customers AS c ON c.id = o.customer_id
 INNER JOIN products AS p ON p.id = o.product_id
 
 
-SELECT * FROM order_summary 
+SELECT * FROM order_details
 
 SELECT * FROM order_summary WHERE total <= 4500;
