@@ -7,7 +7,7 @@ CREATE Table categories(
 SELECT * FROM categories
 
 
----Self JOin Query
+---Self Join Query
 
 --- 2 step self join 
 SELECT
